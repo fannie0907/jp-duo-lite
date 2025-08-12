@@ -1,0 +1,9 @@
+{
+  "name": "にほんご Sprout",
+  "short_name": "Sprout JP",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#00a884",
+  "icons": []
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>にほんご Sprout · Japanese Learner</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#00a884">
+</head>
+<body>
+<header>
+  <h1>にほんご Sprout</h1>
+  <div class="stats">
+    <span id="xp">XP 0</span>
+    <span id="streak">🔥 0</span>
+    <span id="hearts">❤❤❤❤❤</span>
+  </div>
+</header>
+
+<main>
+  <nav class="tabs">
+    <button class="tab active" data-tab="path">学习</button>
+    <button class="tab" data-tab="review">复习</button>
+    <button class="tab" data-tab="settings">设置</button>
+  </nav>
+
+  <section id="path" class="tabcontent active">
+    <div id="lesson-list" class="cards"></div>
+  </section>
+
+  <section id="review" class="tabcontent">
+    <div class="panel">
+      <p>根据你的记忆曲线安排的复习（SRS）。</p>
+      <button id="start-review" class="primary">开始复习</button>
+      <div id="review-container"></div>
+    </div>
+  </section>
+
+  <section id="settings" class="tabcontent">
+    <div class="panel">
+      <h3>语音 & 输入</h3>
+      <label>发音语音(如果可用):
+        <select id="voiceSelect"></select>
+      </label>
+      <label><input type="checkbox" id="romajiToggle" checked> 题目中显示罗马音</label>
+      <label><input type="checkbox" id="audioAuto" checked> 自动播音</label>
+      <hr>
+      <h3>数据</h3>
+      <button id="exportData">导出进度</button>
+      <input type="file" id="importData" accept=".json">
+      <button id="resetData" class="danger">清空所有进度</button>
+      <p class="hint">提示：安装为App（移动端在浏览器菜单中“添加到主屏幕”）。</p>
+    </div>
+  </section>
+</main>
+
+<div id="quiz" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-content">
+    <div id="quiz-progress"></div>
+    <div id="quiz-question"></div>
+    <div id="quiz-options" class="options"></div>
+    <div id="quiz-input" class="input-area hidden">
+      <input id="typedAnswer" autocomplete="off" placeholder="输入答案…(支持罗马音/平假名/片假名)">
+      <button id="submitTyped" class="primary">提交</button>
+    </div>
+    <div id="feedback"></div>
+    <div class="actions">
+      <button id="quitQuiz">退出</button>
+      <button id="nextQ" class="primary hidden">下一题</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <small>© 2025 にほんご Sprout — 本地运行，无需账号。</small>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
